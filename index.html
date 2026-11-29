@@ -1,0 +1,380 @@
+<!doctype html>
+<!-- Situs panduan Shiori (GitHub Pages): satu halaman dengan menu isi. Gambar di gambar/, huruf di huruf/. -->
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiori: panduan</title>
+<meta name="description" content="Baca novel EPUB dan PDF, lalu terjemahkan ke bahasa Indonesia dengan AI pilihanmu.">
+<script>
+  // Tema awal gelap (data-theme di <html>); pilihan terang pengunjung dipasang sebelum halaman digambar.
+  try {
+    if (localStorage.getItem('shiori-situs.theme') === 'light') document.documentElement.dataset.theme = 'light';
+  } catch (e) { /* penyimpanan diblokir: tetap gelap */ }
+</script>
+<style>
+  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; font-display: swap; src: url(huruf/instrument-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Literata'; font-weight: 500 700; font-display: swap; src: url(huruf/literata-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Literata'; font-style: italic; font-weight: 500 600; font-display: swap; src: url(huruf/literata-italic-latin.woff2) format('woff2'); }
+
+  :root {
+    --page: #efe8f0; --bg: #faf6fb; --surface: #f4eef5; --line: #dccbe0; --fg: #24222e; --soft: #65616f;
+    --accent: #e58faa; --accent-fg: #2a1d24; --accent-soft: #f8e6ec; --petal: #eeaac0; --wm: #4a3d4c; --link: #7a4fb8;
+    --flag: #d9434f; --topbar: #e7dcea; --head-bg: #f1e8f3;
+    --shadow: 0 1px 2px rgba(150, 83, 87, .05), 0 8px 24px rgba(36, 34, 46, .07);
+    --ui: "Instrument Sans", "Segoe UI", system-ui, sans-serif; --display: "Literata", Georgia, serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page: #16151d; --bg: #1f1e29; --surface: #26252f; --line: #3d3240; --fg: #f3eff3; --soft: #a9a6b6;
+    --accent: #eeaac0; --accent-fg: #1f1e29; --accent-soft: #3a2a33; --petal: #eeaac0; --wm: #ece2e6; --link: #cdb5f7;
+    --flag: #f0707a; --topbar: #1f1e29; --head-bg: #26252f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .55);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; padding: 0 16px 48px; background: var(--page); color: var(--fg); font: 16px/1.65 var(--ui); overflow-wrap: break-word; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.25; text-wrap: balance; }
+  img { max-width: 100%; height: auto; display: block; }
+  code { font: .9em Consolas, monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; background: var(--bg); color: var(--fg); font: 600 14px/1.4 var(--ui); text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--surface); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); padding: 12px 24px; font-size: 16px; }
+  .btn.primary:hover { filter: brightness(1.05); }
+
+  /* Bilah atas */
+  .top { position: sticky; top: 12px; z-index: 10; display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 14px; background: var(--topbar); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+  .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: linear-gradient(90deg, transparent, var(--petal) 18%, var(--petal) 82%, transparent); pointer-events: none; }
+  .brand { display: flex; align-items: center; gap: 11px; color: var(--wm); text-decoration: none; font: italic 600 22px/1 var(--display); letter-spacing: .02em; }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; }
+  .grow { flex: 1; }
+
+  /* Pembuka */
+  .hero { position: relative; overflow: hidden; margin-top: 20px; padding: 48px 40px 40px; background: var(--bg); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); text-align: center; }
+  .hero > :not(.petals) { position: relative; }
+  .hero .moon { width: 168px; margin: 0 auto; padding: 24px; }
+  :root:not([data-theme="dark"]) .hero .moon { background: radial-gradient(closest-side, #7d6a8c, #a594b1 55%, transparent); }
+  .hero h1 { margin: 0 0 12px; color: var(--wm); font-size: clamp(40px, 7vw, 60px); font-style: italic; font-weight: 600; }
+  .hero .about { max-width: 68ch; margin: 0 auto 24px; font-size: 17px; text-wrap: pretty; }
+  .hero .get { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 32px; }
+  .hero .small { margin: 0; color: var(--soft); font-size: 14px; }
+  .hero .shot { max-width: 920px; margin: 0 auto; text-align: left; }
+  .petals { position: absolute; inset: 0; pointer-events: none; }
+  .petals i { position: absolute; width: 14px; height: 10px; border-radius: 70% 30% 70% 30%; background: var(--petal); opacity: .5; }
+
+  /* Menu isi dan isi */
+  .cols { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 20px; }
+  .toc { position: sticky; top: 92px; max-height: calc(100vh - 108px); overflow-y: auto; padding: 18px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+  .toc-title { margin: 0 10px 8px; font: 700 16px/1.4 var(--display); }
+  .toc a { display: block; padding: 6px 10px; border-radius: 10px; color: var(--fg); font-size: 14px; line-height: 1.4; text-decoration: none; }
+  .toc a.sub { padding-left: 24px; color: var(--soft); }
+  .toc a:hover { background: var(--surface); }
+  .toc a[aria-current="true"] { background: var(--accent-soft); color: var(--fg); font-weight: 600; }
+  .toc-m { display: none; }
+  main { min-width: 0; display: grid; gap: 20px; }
+  .card { min-width: 0; padding: 32px 36px; background: var(--bg); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+  .card h2 { margin: 0 0 12px; font-size: 28px; }
+  .card h3 { margin: 32px 0 8px; font-size: 20px; }
+  .card p, .card li { max-width: 72ch; }
+  .card p { margin: 0 0 14px; }
+  .card ul, .card ol { margin: 0 0 14px; padding-left: 24px; }
+  .card li + li { margin-top: 6px; }
+  .card > :last-child { margin-bottom: 0; }
+  .lead { font-size: 18px; }
+  .note { max-width: none !important; padding: 12px 16px; border-radius: 14px; background: var(--accent-soft); }
+
+  /* Gambar: satu versi per tema; yang tidak dipakai tidak dimuat (lazy + display none). */
+  .shot { margin: 18px 0 22px; }
+  .shot img { border: 1px solid var(--line); border-radius: 14px; }
+  .shot figcaption { margin-top: 8px; color: var(--soft); font-size: 14px; }
+  :root:not([data-theme="dark"]) .on-dark, :root[data-theme="dark"] .on-light { display: none; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair .shot { margin: 8px 0; }
+  .more { margin: 0 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .more summary { padding: 10px 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .more .shot { margin: 4px 16px 16px; }
+
+  .trouble { display: grid; gap: 12px; }
+  .trouble > div { padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; }
+  .trouble h3 { margin: 0 0 4px; font: 600 16px/1.5 var(--ui); }
+  .trouble p { margin: 0; }
+  .trouble .more { margin: 12px 0 0; }
+
+  footer { margin-top: 24px; color: var(--soft); font-size: 14px; text-align: center; }
+
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .toc { display: none; }
+    .toc-m { display: block; position: relative; }
+    .toc-m summary { list-style: none; }
+    .toc-m summary::-webkit-details-marker { display: none; }
+    .toc-m nav { position: absolute; right: 0; top: calc(100% + 18px); width: min(280px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; padding: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+    .toc-m a { display: block; padding: 9px 10px; border-radius: 10px; color: var(--fg); font-size: 15px; text-decoration: none; }
+    .toc-m a.sub { padding-left: 24px; color: var(--soft); }
+  }
+  @media (max-width: 600px) {
+    .top { gap: 8px; padding: 8px 10px; }
+    .top .btn { padding: 7px 12px; font-size: 13px; }
+    .brand { font-size: 19px; gap: 8px; }
+    .brand img { width: 32px; height: 32px; }
+    .hero { padding: 32px 18px 20px; }
+    .petals .mid { display: none; }
+    .card { padding: 24px 18px; border-radius: 18px; }
+    .card h2 { font-size: 24px; }
+    .pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .more .shot { margin: 4px 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#atas"><img src="gambar/logo-light.png" alt="">Shiori</a>
+    <span class="grow"></span>
+    <details class="toc-m"><summary class="btn">Menu isi</summary><nav aria-label="Menu isi"><a href="#istilah-seri">Istilah seri</a><a class="sub" href="#pilih-istilah">Pilih istilah</a><a class="sub" href="#atur-terjemahan">Tentukan terjemahan</a><a class="sub" href="#paragraf-merah">Paragraf merah</a><a class="sub" href="#perbaiki-istilah">Perbaiki istilah</a><a class="sub" href="#catatan-ai">Catatan untuk AI</a><a class="sub" href="#tulisan-jepang">Cari tulisan Jepang</a><a href="#berdampingan">Berdampingan</a><a href="#cara-mulai">Cara mulai</a><a class="sub" href="#model-ai">Model AI</a><a class="sub" href="#claude-code">Claude Code</a><a href="#panduan-fitur">Panduan fitur</a><a class="sub" href="#terjemahkan">Terjemahkan bab</a><a class="sub" href="#paragraf">Perbaiki paragraf</a><a class="sub" href="#gambar">Terjemahan gambar</a><a class="sub" href="#cari">Cari</a><a class="sub" href="#unduh">Unduh</a><a class="sub" href="#cadangan">Cadangan</a><a href="#masalah">Kalau ada masalah</a><a href="#privasi">Data dan privasi</a><a href="#lapor-dukung">Lapor, dukung, lisensi</a></nav></details>
+    <button type="button" class="btn" id="tema">Terang</button>
+  </header>
+
+  <section class="hero" id="atas">
+    <span class="petals" aria-hidden="true"><i style="left:4%;top:12%;transform:rotate(-20deg) scale(1)"></i><i class="mid" style="left:9%;top:34%;transform:rotate(35deg) scale(0.8)"></i><i class="mid" style="left:6%;top:62%;transform:rotate(10deg) scale(1.1)"></i><i style="left:14%;top:20%;transform:rotate(60deg) scale(0.7)"></i><i class="mid" style="left:3%;top:84%;transform:rotate(-40deg) scale(0.9)"></i><i style="left:22%;top:7%;transform:rotate(15deg) scale(0.8)"></i><i style="left:80%;top:6%;transform:rotate(-30deg) scale(1)"></i><i class="mid" style="left:91%;top:22%;transform:rotate(20deg) scale(0.8)"></i><i class="mid" style="left:95%;top:46%;transform:rotate(-10deg) scale(1.1)"></i><i class="mid" style="left:87%;top:34%;transform:rotate(50deg) scale(0.7)"></i><i class="mid" style="left:93%;top:70%;transform:rotate(35deg) scale(0.9)"></i><i class="mid" style="left:96%;top:88%;transform:rotate(-25deg) scale(0.8)"></i></span>
+    <img class="moon" src="gambar/logo-dark.png" width="320" height="306" alt="">
+    <h1>Shiori</h1>
+    <p class="about">Shiori adalah aplikasi Windows untuk membaca novel EPUB dan PDF, sekaligus menerjemahkannya ke bahasa Indonesia dengan AI pilihanmu. Kamu bisa membaca terjemahannya berdampingan dengan teks asli, termasuk dari bahasa Jepang dan Inggris. Kalau ada nama atau istilah yang terjemahannya aneh, kamu bisa membetulkannya lewat <b>Istilah seri</b>, lalu memakainya untuk semua novel dalam seri yang sama. Shiori gratis untuk keperluan pribadi, tapi layanan AI yang kamu pilih bisa berbayar.</p>
+    <div class="get">
+      <a class="btn primary" href="https://github.com/Moch-Randika/shiori/releases/latest/download/Shiori-Setup.exe">Unduh Shiori</a>
+      <p class="small">Untuk Windows, sekitar 340 MB · <a href="https://github.com/Moch-Randika/shiori/releases">Versi lain</a></p>
+    </div>
+    <figure class="shot"><img class="on-light" src="gambar/rak-light.png" width="2560" height="1800" style="width:1280px" loading="lazy" alt="Rak novel di Shiori, tersusun per seri"><img class="on-dark" src="gambar/rak-dark.png" width="2560" height="1800" style="width:1280px" loading="lazy" alt="Rak novel di Shiori, tersusun per seri"></figure>
+  </section>
+
+  <div class="cols">
+    <nav class="toc" aria-label="Menu isi"><p class="toc-title">Menu isi</p><a href="#istilah-seri">Istilah seri</a><a class="sub" href="#pilih-istilah">Pilih istilah</a><a class="sub" href="#atur-terjemahan">Tentukan terjemahan</a><a class="sub" href="#paragraf-merah">Paragraf merah</a><a class="sub" href="#perbaiki-istilah">Perbaiki istilah</a><a class="sub" href="#catatan-ai">Catatan untuk AI</a><a class="sub" href="#tulisan-jepang">Cari tulisan Jepang</a><a href="#berdampingan">Berdampingan</a><a href="#cara-mulai">Cara mulai</a><a class="sub" href="#model-ai">Model AI</a><a class="sub" href="#claude-code">Claude Code</a><a href="#panduan-fitur">Panduan fitur</a><a class="sub" href="#terjemahkan">Terjemahkan bab</a><a class="sub" href="#paragraf">Perbaiki paragraf</a><a class="sub" href="#gambar">Terjemahan gambar</a><a class="sub" href="#cari">Cari</a><a class="sub" href="#unduh">Unduh</a><a class="sub" href="#cadangan">Cadangan</a><a href="#masalah">Kalau ada masalah</a><a href="#privasi">Data dan privasi</a><a href="#lapor-dukung">Lapor, dukung, lisensi</a></nav>
+
+    <main>
+      <section class="card" id="istilah-seri">
+        <h2>Terjemahannya aneh? Betulkan lewat Istilah seri</h2>
+        <p class="lead">Pernah baca novel terjemahan AI yang nama tempatnya berubah-ubah? Di satu bab "Dunia Lama", eh di bab lain jadi "Dunia Kuno".</p>
+        <p>Di Shiori, kamu yang menentukan terjemahan nama dan istilahnya. <b>Shiori lalu memeriksa hasil terjemahannya.</b> Kalau ada istilah yang belum sesuai, paragrafnya ditandai merah dan bisa kamu perbaiki.</p>
+        <p class="note"><b>Cukup siapkan sekitar 1–5 menit di awal.</b> Isi nama dan istilah yang penting dulu. Setelah itu, kalau ada istilah baru, tinggal tambah satu atau dua. Satu daftar bisa dipakai untuk semua novel dalam seri yang sama.</p>
+
+        <h3 id="pilih-istilah">1. Pilih nama dan istilah yang penting</h3>
+        <p>Buka <b>Istilah seri → Saran → Dari novel</b>. Shiori mencari nama dan kata yang sering muncul, tanpa AI. Klik <b>Tambahkan</b> untuk yang kamu perlukan.</p>
+        <figure class="shot"><img class="on-light" src="gambar/saran-novel-light.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Saran nama dari novel, misalnya Akira, Carol, dan Monica"><img class="on-dark" src="gambar/saran-novel-dark.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Saran nama dari novel, misalnya Akira, Carol, dan Monica"><figcaption>Saran yang diambil langsung dari novel.</figcaption></figure>
+        <p>Setelah ada bab yang diterjemahkan, buka <b>Dari AI</b> untuk melihat saran istilah dan terjemahannya. Pilih <b>Tambahkan</b> atau <b>Abaikan</b>. Kalau mau mengisi sendiri, klik <b>Tambah</b> di tab <b>Istilah</b>.</p>
+        <details class="more"><summary>Lihat contoh saran dari AI</summary><figure class="shot"><img class="on-light" src="gambar/saran-ai-light.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Saran istilah dari AI dengan tombol Tambahkan dan Abaikan"><img class="on-dark" src="gambar/saran-ai-dark.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Saran istilah dari AI dengan tombol Tambahkan dan Abaikan"></figure></details>
+
+        <h3 id="atur-terjemahan">2. Tentukan terjemahannya</h3>
+        <p>Contohnya, <b>Old World</b> mau diterjemahkan jadi <b>Dunia Lama</b>. Masukkan "Dunia Kuno" ke <b>Hindari kata</b> supaya Shiori tahu kata itu tidak boleh dipakai untuk Old World.</p>
+        <figure class="shot"><img class="on-light" src="gambar/istilah-isian-light.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Istilah Old World dan 旧世界 diterjemahkan menjadi Dunia Lama, dengan Dunia Kuno di Hindari kata"><img class="on-dark" src="gambar/istilah-isian-dark.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Istilah Old World dan 旧世界 diterjemahkan menjadi Dunia Lama, dengan Dunia Kuno di Hindari kata"><figcaption>Satu istilah bisa punya tulisan Inggris dan Jepang.</figcaption></figure>
+        <ul>
+          <li><b>Inggris dan Jepang:</b> isi dua tulisannya di satu istilah. <i>Old World</i> dan <i lang="ja">旧世界</i> jadi sama-sama diterjemahkan sebagai <b>Dunia Lama</b>.</li>
+          <li><b>Orisinal:</b> tulisan aslinya dipakai tanpa diterjemahkan.</li>
+          <li><b>Nama:</b> untuk nama tokoh, tempat, atau kelompok.</li>
+          <li><b>Deskripsi:</b> keterangan singkat yang tampil dalam kurung setelah istilah.</li>
+          <li><b>Case-Sensitive:</b> huruf besar dan kecilnya harus sama.</li>
+        </ul>
+        <p>Saat kamu menerjemahkan, istilah yang muncul di teks ikut dikirim ke AI. Kalau kamu menambah atau mengubah istilah, <b>bab yang sudah diterjemahkan juga diperiksa lagi</b>, termasuk di novel lain dalam seri itu.</p>
+        <details class="more"><summary>Lihat contoh daftar istilah</summary><figure class="shot"><img class="on-light" src="gambar/istilah-daftar-light.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Istilah Old World dengan contoh penggunaannya di novel Inggris dan Jepang"><img class="on-dark" src="gambar/istilah-daftar-dark.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Istilah Old World dengan contoh penggunaannya di novel Inggris dan Jepang"><figcaption>Klik satu istilah untuk melihat penggunaannya di cerita.</figcaption></figure></details>
+
+        <h3 id="paragraf-merah">3. Cek paragraf merah</h3>
+        <p>Klik <b>Terjemahan</b> di panel kiri. Angka merah di daftar bab menunjukkan berapa paragraf yang perlu dicek. Di contoh ini, Old World masih ditulis "Dunia Kuno".</p>
+        <figure class="shot"><img class="on-light" src="gambar/merah-light.png" width="2560" height="800" style="width:1280px" loading="lazy" alt="Paragraf merah karena Old World ditulis Dunia Kuno, dengan tombol Tukar kata dan Tulis ulang dengan AI"><img class="on-dark" src="gambar/merah-dark.png" width="2560" height="800" style="width:1280px" loading="lazy" alt="Paragraf merah karena Old World ditulis Dunia Kuno, dengan tombol Tukar kata dan Tulis ulang dengan AI"><figcaption>Sebelum: Old World ditulis "Dunia Kuno".</figcaption></figure>
+        <ul>
+          <li><b>Tukar kata</b> langsung mengganti "Dunia Kuno" jadi "Dunia Lama", <b>tanpa AI</b>. Tombol ini muncul kalau katanya bisa ditukar.</li>
+          <li><b>Tulis ulang dengan AI</b> memperbaiki paragraf itu saja. Pakai ini kalau katanya tidak bisa langsung ditukar.</li>
+        </ul>
+        <figure class="shot"><img class="on-light" src="gambar/merah-sesudah-light.png" width="2560" height="800" style="width:1280px" loading="lazy" alt="Paragraf yang sama setelah diperbaiki menjadi Dunia Lama"><img class="on-dark" src="gambar/merah-sesudah-dark.png" width="2560" height="800" style="width:1280px" loading="lazy" alt="Paragraf yang sama setelah diperbaiki menjadi Dunia Lama"><figcaption>Sesudah klik Tukar kata: jadi "Dunia Lama" dan tanda merah di paragraf itu hilang.</figcaption></figure>
+
+        <h3 id="perbaiki-istilah">4. Kalau banyak yang salah, perbaiki sekaligus</h3>
+        <p>Klik <b>Perbaiki istilah</b> di panel kiri. Kamu bisa melihat perubahan katanya sebelum menekan <b>Jalankan</b>. Kalau novel lain dalam seri itu juga perlu diperbaiki, daftarnya ada di bawah.</p>
+        <figure class="shot"><img class="on-light" src="gambar/perbaiki-istilah-light.png" width="1720" height="1244" style="width:860px" loading="lazy" alt="Perbaiki istilah menampilkan tiga paragraf yang katanya akan ditukar tanpa AI"><img class="on-dark" src="gambar/perbaiki-istilah-dark.png" width="1720" height="1244" style="width:860px" loading="lazy" alt="Perbaiki istilah menampilkan tiga paragraf yang katanya akan ditukar tanpa AI"><figcaption>Pilih Hanya tukar kata atau Semua dengan AI.</figcaption></figure>
+
+        <h3 id="catatan-ai">Atur gaya bicara tokoh</h3>
+        <p>Siapa yang pakai "aku", siapa yang pakai "saya"? Tulis aturannya di <b>Catatan untuk AI</b>. Catatan ini dipakai untuk terjemahan berikutnya. Bab yang sudah jadi tidak berubah sendiri.</p>
+        <figure class="shot"><img class="on-light" src="gambar/catatan-ai-light.png" width="1920" height="746" style="width:960px" loading="lazy" alt="Catatan untuk AI berisi aturan sapaan tokoh"><img class="on-dark" src="gambar/catatan-ai-dark.png" width="1920" height="746" style="width:960px" loading="lazy" alt="Catatan untuk AI berisi aturan sapaan tokoh"></figure>
+        <p>Bingung mulai dari mana? Klik <b>Buat draf</b>, lalu pilih novel dan banyaknya bacaan. Perkiraan tokennya ditampilkan dulu. Kamu bisa mengecek drafnya sebelum memakainya. Jangan lupa klik <b>Simpan</b>.</p>
+        <details class="more"><summary>Lihat contoh Buat draf</summary><figure class="shot"><img class="on-light" src="gambar/catatan-draf-light.png" width="936" height="1315" style="width:468px" loading="lazy" alt="Pilihan novel dan banyaknya bacaan untuk membuat draf"><img class="on-dark" src="gambar/catatan-draf-dark.png" width="936" height="1315" style="width:468px" loading="lazy" alt="Pilihan novel dan banyaknya bacaan untuk membuat draf"></figure></details>
+
+        <h3 id="tulisan-jepang">Cari tulisan Jepang</h3>
+        <p>Punya novel Inggris dan Jepang dalam satu seri? Pilih <b>Jepang kosong</b> untuk melihat istilah Inggris yang belum punya tulisan Jepang. Klik <b>Cari tulisan Jepang</b>, cek perkiraan tokennya, lalu klik <b>Cari</b>. Hasilnya kamu centang dulu sebelum disimpan.</p>
+        <figure class="shot"><img class="on-light" src="gambar/jepang-kosong-light.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Daftar istilah yang belum punya tulisan Jepang"><img class="on-dark" src="gambar/jepang-kosong-dark.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Daftar istilah yang belum punya tulisan Jepang"></figure>
+        <details class="more"><summary>Lihat contoh perkiraan token</summary><figure class="shot"><img class="on-light" src="gambar/cari-jepang-light.png" width="936" height="518" style="width:468px" loading="lazy" alt="Konfirmasi Cari tulisan Jepang beserta perkiraan token"><img class="on-dark" src="gambar/cari-jepang-dark.png" width="936" height="518" style="width:468px" loading="lazy" alt="Konfirmasi Cari tulisan Jepang beserta perkiraan token"></figure></details>
+        <p>Kalau hanya perlu satu istilah, buka isiannya dan klik <b>Periksa dengan AI</b>. Kedua fitur ini memakai AI.</p>
+        <details class="more"><summary>Lihat contoh Periksa dengan AI</summary><figure class="shot"><img class="on-light" src="gambar/periksa-ai-light.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Tombol Periksa dengan AI di isian istilah relic"><img class="on-dark" src="gambar/periksa-ai-dark.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Tombol Periksa dengan AI di isian istilah relic"></figure></details>
+        <p class="note">Istilah seri hanya memeriksa istilah yang sudah kamu masukkan. AI tetap bisa salah, jadi cek lagi bagian yang penting.</p>
+      </section>
+
+      <section class="card" id="berdampingan">
+        <h2>Baca teks asli dan terjemahannya berdampingan</h2>
+        <p>Pilih <b>Berdampingan</b> untuk membandingkan terjemahan dengan teks aslinya, paragraf demi paragraf. Kamu juga bisa melihat terjemahannya saja atau teks aslinya saja.</p>
+        <h3>Jepang – Indonesia</h3>
+        <figure class="shot"><img class="on-light" src="gambar/berdampingan-jepang-light.png" width="1876" height="1131" style="width:938px" loading="lazy" alt="Terjemahan Indonesia di kiri dan teks asli Jepang di kanan"><img class="on-dark" src="gambar/berdampingan-jepang-dark.png" width="1876" height="1131" style="width:938px" loading="lazy" alt="Terjemahan Indonesia di kiri dan teks asli Jepang di kanan"></figure>
+        <h3>Inggris – Indonesia</h3>
+        <figure class="shot"><img class="on-light" src="gambar/berdampingan-inggris-light.png" width="1916" height="1280" style="width:958px" loading="lazy" alt="Terjemahan Indonesia di kiri dan teks asli Inggris di kanan"><img class="on-dark" src="gambar/berdampingan-inggris-dark.png" width="1916" height="1280" style="width:958px" loading="lazy" alt="Terjemahan Indonesia di kiri dan teks asli Inggris di kanan"></figure>
+      </section>
+
+      <section class="card" id="cara-mulai">
+        <h2>Cara mulai</h2>
+        <ol>
+          <li><a href="https://github.com/Moch-Randika/shiori/releases/latest/download/Shiori-Setup.exe">Unduh Shiori</a>, lalu pasang.</li>
+          <li>Buka <b>Pengaturan → Model AI</b>, lalu pilih layanan AI yang mau kamu pakai.</li>
+          <li>Klik <b>Tambah novel</b> dan pilih file EPUB atau PDF. Setelah itu, pilih bahasa asli dan serinya.</li>
+          <li>Siapkan <b>Istilah seri</b> sekitar 1–5 menit.</li>
+          <li>Buka satu bab, nyalakan <b>Terjemahan</b> di panel kiri, lalu klik <b>Terjemahkan bagian ini</b>. Coba satu bab dulu. Kalau sudah cocok, lanjutkan bab lainnya.</li>
+        </ol>
+        <p class="note"><b>Windows menampilkan peringatan?</b> Pemasang Shiori belum ditandatangani secara digital, jadi peringatan bisa muncul. Pastikan kamu mengunduhnya lewat tombol di halaman ini atau dari repo resmi Shiori. Kalau tidak yakin, jangan lanjutkan pemasangannya.</p>
+
+        <h3 id="model-ai">Pilih model AI</h3>
+        <p>Kamu bisa memakai Claude, Claude Code, Gemini, Grok, DeepSeek, OpenRouter, Ollama, dan layanan lain yang kompatibel dengan OpenAI. Klik <b>Tambah provider</b>, isi yang diperlukan, pilih provider itu, lalu klik <b>Simpan</b>.</p>
+        <p>Shiori gratis, tapi <b>layanan AI-nya bisa berbayar</b>. Biayanya tergantung layanan dan model yang kamu pilih. Beberapa layanan perlu API key. Claude Code memakai akunmu sendiri, sedangkan Ollama bisa dijalankan di komputermu.</p>
+        <figure class="shot"><img class="on-light" src="gambar/model-ai-tambah-light.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Menambah provider baru di Pengaturan Model AI"><img class="on-dark" src="gambar/model-ai-tambah-dark.png" width="1920" height="1520" style="width:960px" loading="lazy" alt="Menambah provider baru di Pengaturan Model AI"></figure>
+        <details class="more"><summary>Lihat contoh provider yang sudah dipilih</summary><figure class="shot"><img class="on-light" src="gambar/model-ai-light.png" width="1904" height="1504" style="width:952px" loading="lazy" alt="Provider Ollama dipilih di Pengaturan Model AI"><img class="on-dark" src="gambar/model-ai-dark.png" width="1920" height="1520" style="width:952px" loading="lazy" alt="Provider Ollama dipilih di Pengaturan Model AI"></figure></details>
+
+        <h3 id="claude-code">Punya langganan Claude? Pakai Claude Code</h3>
+        <p>Mau menerjemahkan novel tanpa bayar per token? Kamu bisa memakai jatah langganan Claude lewat <b>Claude Code</b>, tanpa API key.</p>
+        <p class="note"><b>Takut biayanya membengkak?</b> Pastikan <b>usage credits</b> dimatikan di pengaturan akun Claude. Kalau jatahnya habis, terjemahan berhenti tanpa biaya pemakaian tambahan. Setelah jatahnya tersedia lagi, klik <b>Lanjutkan terjemahan</b>. Bagian yang sudah selesai tetap tersimpan.</p>
+        <ol>
+          <li>Siapkan langganan Claude yang mencakup Claude Code, misalnya Pro, Max, atau Ultra. Paket gratis tidak bisa dipakai.</li>
+          <li>Pasang <a href="https://code.visualstudio.com/">VS Code</a>, lalu buka menu <b>Extensions</b>. Cari <b>Claude Code</b> buatan <b>Anthropic</b> dan pasang. Kalau bingung, lihat <a href="https://code.claude.com/docs/en/vs-code">panduan resminya</a>.</li>
+          <li>Buka Claude Code di VS Code, lalu login dengan akun langgananmu.</li>
+          <li>Di akun Claude, buka <b>Settings → Usage</b>, lalu matikan usage credits kalau tidak mau ada biaya tambahan.</li>
+          <li>Tutup dan buka lagi Shiori. Masuk ke <b>Pengaturan → Model AI → Tambah provider</b>, pilih jenis <b>Claude Code (langganan)</b> dan modelnya. Pilih provider itu, lalu klik <b>Simpan</b>.</li>
+          <li>Coba terjemahkan satu bab dulu.</li>
+        </ol>
+        <p>Jatahnya tetap terbatas dan dipakai bersama aplikasi Claude. Kalau Claude Code terdeteksi memakai API key, Shiori akan menghentikan terjemahannya. Aturan, harga, dan jatah langganan bisa berubah, jadi cek info resminya. Shiori tidak berafiliasi dengan Anthropic.</p>
+      </section>
+
+      <section class="card" id="panduan-fitur">
+        <h2>Panduan fitur</h2>
+        <h3 id="terjemahkan">Terjemahkan bab</h3>
+        <p>Nyalakan <b>Terjemahan</b> di panel kiri, lalu klik <b>Terjemahkan bagian ini</b>. Model dan perkiraan waktunya ditampilkan dulu. Untuk memilih beberapa bagian sekaligus, klik <b>Terjemahkan</b> di panel kiri.</p>
+        <figure class="shot"><img class="on-light" src="gambar/belum-diterjemahkan-light.png" width="2560" height="840" style="width:1280px" loading="lazy" alt="Bab yang belum diterjemahkan dengan tombol Terjemahkan bagian ini"><img class="on-dark" src="gambar/belum-diterjemahkan-dark.png" width="2560" height="840" style="width:1280px" loading="lazy" alt="Bab yang belum diterjemahkan dengan tombol Terjemahkan bagian ini"></figure>
+        <details class="more"><summary>Lihat contoh sebelum terjemahan dimulai</summary><figure class="shot"><img class="on-light" src="gambar/terjemahkan-light.png" width="1040" height="682" style="width:520px" loading="lazy" alt="Konfirmasi terjemahan berisi model dan perkiraan waktu"><img class="on-dark" src="gambar/terjemahkan-dark.png" width="1040" height="682" style="width:520px" loading="lazy" alt="Konfirmasi terjemahan berisi model dan perkiraan waktu"><figcaption>Kalau Istilah seri belum disiapkan, Shiori mengingatkanmu di sini.</figcaption></figure></details>
+
+        <h3 id="paragraf">Perbaiki satu paragraf</h3>
+        <p>Nyalakan <b>Terjemahan</b>, lalu klik paragrafnya:</p>
+        <ul>
+          <li><b>Sunting</b> untuk mengubahnya sendiri. Terjemahan lama disimpan di Sampah dan bisa dikembalikan.</li>
+          <li><b>Terjemahkan ulang paragraf</b> untuk meminta terjemahan baru dari AI. Kamu bisa menambahkan permintaan, misalnya "terlalu kaku". Bandingkan dulu hasil barunya dengan yang lama.</li>
+        </ul>
+        <figure class="shot"><img class="on-light" src="gambar/menu-paragraf-light.png" width="1876" height="920" style="width:938px" loading="lazy" alt="Menu paragraf berisi Lihat teks asli, Tandai terakhir baca, Sunting, Terjemahkan ulang paragraf, dan Hapus"><img class="on-dark" src="gambar/menu-paragraf-dark.png" width="1876" height="920" style="width:938px" loading="lazy" alt="Menu paragraf berisi Lihat teks asli, Tandai terakhir baca, Sunting, Terjemahkan ulang paragraf, dan Hapus"></figure>
+        <details class="more"><summary>Lihat contoh Sunting</summary><figure class="shot"><img class="on-light" src="gambar/sunting-light.png" width="1520" height="1240" style="width:760px" loading="lazy" alt="Kotak Sunting paragraf dengan teks asli dan terjemahannya"><img class="on-dark" src="gambar/sunting-dark.png" width="1520" height="1240" style="width:760px" loading="lazy" alt="Kotak Sunting paragraf dengan teks asli dan terjemahannya"></figure></details>
+        <details class="more"><summary>Lihat contoh Terjemahkan ulang paragraf</summary><figure class="shot"><img class="on-light" src="gambar/terjemahkan-ulang-light.png" width="1040" height="650" style="width:520px" loading="lazy" alt="Kotak Terjemahkan ulang paragraf dengan isian Permintaan khusus"><img class="on-dark" src="gambar/terjemahkan-ulang-dark.png" width="1040" height="650" style="width:520px" loading="lazy" alt="Kotak Terjemahkan ulang paragraf dengan isian Permintaan khusus"></figure></details>
+
+        <h3 id="gambar">Terjemahkan tulisan di gambar</h3>
+        <p>Buka gambarnya, lalu klik <b>Terjemahkan</b>. Pilih salah satu atau pakai keduanya:</p>
+        <ul>
+          <li><b>Gambar:</b> membuat salinan gambar dengan tulisan terjemahan. Klik <b>Pakai gambar</b> untuk menampilkannya di novel.</li>
+          <li><b>Keterangan:</b> menerjemahkan kalimat di gambar sebagai teks. Klik <b>Pakai keterangan</b> untuk menampilkannya di novel.</li>
+        </ul>
+        <p>Gambar aslinya tetap tersimpan. Pilih model AI yang bisa membaca gambar, ya.</p>
+        <div class="pair"><figure class="shot"><img src="gambar/gambar-asli.png" width="1174" height="824" style="width:587px" loading="lazy" alt="Bagian gambar asli berbahasa Inggris"><figcaption>Asli</figcaption></figure><figure class="shot"><img src="gambar/gambar-terjemahan.png" width="1174" height="824" style="width:587px" loading="lazy" alt="Bagian gambar yang sama dalam bahasa Indonesia"><figcaption>Terjemahan</figcaption></figure></div>
+
+        <h3 id="cari">Cari di semua novel</h3>
+        <p>Tekan <code>Ctrl+K</code>, lalu ketik judul, bab, atau kalimat. Shiori mencari di teks asli dan terjemahannya.</p>
+        <figure class="shot"><img class="on-light" src="gambar/cari-light.png" width="1280" height="940" style="width:640px" loading="lazy" alt="Hasil pencarian Dunia Lama dari judul, bab, dan kalimat"><img class="on-dark" src="gambar/cari-dark.png" width="1280" height="940" style="width:640px" loading="lazy" alt="Hasil pencarian Dunia Lama dari judul, bab, dan kalimat"></figure>
+
+        <h3 id="unduh">Unduh PDF atau EPUB</h3>
+        <p>Nyalakan <b>Terjemahan</b>, klik <b>Unduh</b> di panel kiri, lalu pilih <b>PDF terjemahan</b> atau <b>EPUB terjemahan</b>. Hasil terjemahannya diberi watermark Shiori dan disimpan di folder Unduhan.</p>
+        <details class="more"><summary>Lihat contoh menu Unduh</summary><figure class="shot"><img class="on-light" src="gambar/unduh-light.png" width="600" height="405" style="width:300px" loading="lazy" alt="Menu Unduh dengan pilihan PDF terjemahan dan EPUB terjemahan"><img class="on-dark" src="gambar/unduh-dark.png" width="600" height="405" style="width:300px" loading="lazy" alt="Menu Unduh dengan pilihan PDF terjemahan dan EPUB terjemahan"></figure></details>
+
+        <h3 id="cadangan">Cadangan dan Google Drive</h3>
+        <ul>
+          <li><b>Buat cadangan</b> menyimpan novel, terjemahan, Istilah seri, dan pengaturan dalam satu file zip.</li>
+          <li><b>Pulihkan dari cadangan</b> mengganti semua data dengan isi file cadangan. Shiori membuat potret data yang sekarang dulu. Potretnya ada di <b>Riwayat</b> selama 7 hari.</li>
+          <li><b>Google Drive</b> dipakai untuk mengirim dan mengambil data antar komputer. Fitur ini opsional dan tidak berjalan otomatis. Kamu perlu kunci Google sendiri. Klik tombol <b>?</b> untuk melihat panduannya.</li>
+        </ul>
+        <p>API key tidak ikut Cadangan atau Google Drive.</p>
+        <figure class="shot"><img class="on-light" src="gambar/cadangan-light.png" width="1904" height="1504" style="width:952px" loading="lazy" alt="Halaman Cadangan berisi Google Drive, Buat cadangan, Pulihkan dari cadangan, dan Riwayat"><img class="on-dark" src="gambar/cadangan-dark.png" width="1920" height="1520" style="width:952px" loading="lazy" alt="Halaman Cadangan berisi Google Drive, Buat cadangan, Pulihkan dari cadangan, dan Riwayat"></figure>
+      </section>
+
+      <section class="card" id="masalah">
+        <h2>Kalau ada masalah</h2>
+        <div class="trouble">
+          <div><h3>Nama atau istilahnya aneh</h3><p>Tambahkan atau ubah di <a href="#istilah-seri">Istilah seri</a>. Kalau ada paragraf merah, pakai <b>Tukar kata</b>, <b>Tulis ulang dengan AI</b>, atau <b>Perbaiki istilah</b>.</p></div>
+          <div><h3>Paragraf merah karena bentuk teksnya berbeda</h3><p>Misalnya, huruf miring atau tebalnya hilang. Bandingkan dengan teks aslinya. Pilih <b>Tulis ulang dengan AI</b>, atau <b>Abaikan</b> kalau hasilnya sudah kamu anggap benar.</p>
+            <details class="more"><summary>Lihat contoh</summary><figure class="shot"><img class="on-light" src="gambar/bentuk-light.png" width="1797" height="503" style="width:899px" loading="lazy" alt="Paragraf merah karena huruf miring tidak ada di terjemahan"><img class="on-dark" src="gambar/bentuk-dark.png" width="1797" height="503" style="width:899px" loading="lazy" alt="Paragraf merah karena huruf miring tidak ada di terjemahan"></figure></details></div>
+          <div><h3>Kalimatnya kaku</h3><p>Pakai <b>Sunting</b> atau <b>Terjemahkan ulang paragraf</b>. <a href="#paragraf">Lihat caranya</a>.</p></div>
+          <div><h3>Sapaan atau gaya bicaranya kurang cocok</h3><p>Atur di <a href="#catatan-ai">Catatan untuk AI</a>, lalu terjemahkan ulang bagian yang perlu diubah.</p></div>
+          <div><h3>Terjemahan berhenti di tengah</h3><p>Klik <b>Lanjutkan terjemahan</b>. Bagian yang sudah selesai tetap tersimpan.</p>
+            <details class="more"><summary>Lihat contoh</summary><figure class="shot"><img class="on-light" src="gambar/lanjutkan-light.png" width="2560" height="1280" style="width:1280px" loading="lazy" alt="Bab yang baru diterjemahkan sebagian dengan tombol Lanjutkan terjemahan"><img class="on-dark" src="gambar/lanjutkan-dark.png" width="2560" height="1280" style="width:1280px" loading="lazy" alt="Bab yang baru diterjemahkan sebagian dengan tombol Lanjutkan terjemahan"></figure></details></div>
+          <div><h3>Ada paragraf yang belum diterjemahkan</h3><p>Nyalakan <b>Terjemahan</b>, klik paragrafnya, lalu pilih <b>Terjemahkan paragraf ini</b>.</p></div>
+          <div><h3>Jatah langganan Claude habis</h3><p>Tunggu sampai jatahnya tersedia lagi, lalu klik <b>Lanjutkan terjemahan</b>.</p></div>
+          <div><h3>Claude Code belum login atau tidak ditemukan</h3><p>Pastikan ekstensi Claude Code sudah terpasang di VS Code dan kamu sudah login. Setelah itu, tutup dan buka lagi Shiori. <a href="#claude-code">Lihat langkahnya</a>.</p></div>
+          <div><h3>"Model ini tidak bisa membaca gambar"</h3><p>Ganti model di <b>Pengaturan → Model AI</b>.</p></div>
+          <div><h3>Muncul tulisan "⚠ Sama dengan…" saat mencari tulisan Jepang</h3><p>Ada istilah lain dengan tulisan Jepang yang sama. Cek keduanya, lalu pilih salah satu.</p></div>
+          <div><h3>PDF tidak bisa dibuka</h3><p>PDF hasil pindai, dikunci kata sandi, atau bertulisan vertikal belum didukung.</p></div>
+        </div>
+      </section>
+
+      <section class="card" id="privasi">
+        <h2>Data dan privasi</h2>
+        <ul>
+          <li><b>Di komputermu:</b> novel, terjemahan, dan Istilah seri disimpan di komputermu. Lokasinya bisa diubah di Pengaturan.</li>
+          <li><b>Saat memakai AI:</b> teks atau gambar yang diperlukan dikirim ke layanan AI yang kamu pilih, bersama istilah dan catatan yang dibutuhkan fitur itu. Kalau model Ollama berjalan di komputermu, prosesnya juga di komputermu. Cek aturan privasi layanan yang kamu pakai.</li>
+          <li><b>API key:</b> disimpan di komputermu. API key dikirim ke layanan AI yang kamu pilih saat dipakai, tapi tidak ikut Cadangan atau Google Drive.</li>
+          <li><b>Google Drive:</b> hanya dipakai kalau kamu menghubungkannya sendiri.</li>
+          <li><b>Laporan bug:</b> dikirim lewat Google Form kalau kamu mengisinya. Shiori tidak mengirim laporan otomatis.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="lapor-dukung">
+        <h2>Lapor bug, Dukung Shiori, dan Lisensi</h2>
+        <h3>Lapor bug</h3>
+        <p>Menemukan masalah? <a href="https://forms.gle/4BAywMLQfARdKuyN7">Kirim laporan lewat Google Form</a>.</p>
+        <h3>Dukung Shiori</h3>
+        <p>Suka membaca dan terbantu dengan Shiori? Kamu bisa mendukung pengembangannya lewat <a href="https://trakteer.id/mistycrandy">Trakteer</a>. Oiya, developernya satu orang loh. Dukungan ini sukarela.</p>
+        <h3>Lisensi</h3>
+        <p>Shiori gratis untuk keperluan pribadi, tapi kode sumbernya tidak dibagikan. Kamu boleh membagikan tautan unduhan resminya. Shiori tidak boleh dijual, diubah, atau diunggah ulang. Baca <a href="https://github.com/Moch-Randika/shiori/blob/main/LICENSE.txt">Lisensi Shiori</a> untuk aturan lengkapnya.</p>
+        <p>Novel, sampul, dan ilustrasi di gambar contoh adalah milik pemegang haknya masing-masing dan tidak termasuk dalam Lisensi Shiori. Gambar itu hanya dipakai untuk menunjukkan cara kerja aplikasi. Pastikan kamu berhak memakai novel yang kamu buka.</p>
+      </section>
+    </main>
+  </div>
+  <footer>© 2026 Mochammad Randika · <a href="https://github.com/Moch-Randika/shiori">GitHub</a></footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById('tema');
+    var apply = function (theme) {
+      root.dataset.theme = theme;
+      button.textContent = theme === 'dark' ? 'Terang' : 'Gelap';
+      button.setAttribute('aria-label', theme === 'dark' ? 'Pakai tema terang' : 'Pakai tema gelap');
+    };
+    apply(root.dataset.theme);
+    button.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem('shiori-situs.theme', next); } catch (e) { /* tidak tersimpan: tema tetap berganti di halaman ini */ }
+    });
+
+    // Menu isi di HP ditutup sesudah memilih, saat menekan Esc, atau saat mengetuk di luarnya.
+    var mobile = document.querySelector('.toc-m');
+    document.addEventListener('click', function (e) {
+      if (mobile.open && (e.target.closest('.toc-m a') || !mobile.contains(e.target))) mobile.open = false;
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mobile.open = false; });
+
+    // Bagian yang sedang dibaca ditandai di menu kiri: judul terakhir yang sudah lewat di bawah bilah atas.
+    var links = [].slice.call(document.querySelectorAll('.toc a'));
+    var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+    var waiting = false;
+    var mark = function () {
+      waiting = false;
+      var now = -1;
+      targets.forEach(function (el, i) { if (el.getBoundingClientRect().top <= 130) now = i; });
+      links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
+  })();
+</script>
+</body>
+</html>
